@@ -325,7 +325,7 @@ class handler {
 
         if (!empty($args['level'])) {
             $levelno = intval($args['level']);
-            if (!$levelno || $levelno > $levelsinfo->get_count()) {
+            if ($levelno < 1 || $levelno > $levelsinfo->get_count()) {
                 return '';
             }
             $level = $levelsinfo->get_level($levelno);
