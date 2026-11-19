@@ -341,6 +341,8 @@ class context_collection_logger implements
             'contextid' => $this->contextid,
             'userid' => $userid,
             'ruleid' => $ruleid,
+            'ruleid2' => $ruleid,
+            'contextid2' => $this->contextid,
         ];
 
         [$reasonsql, $reasonparams] = $this->get_reason_filter_sql($reason, $limit->get_scope());
@@ -354,7 +356,13 @@ class context_collection_logger implements
                   FROM {{$this->table}}
                  WHERE contextid = :contextid
                    AND userid = :userid
-                   AND ruleid = :ruleid
+                   AND (ruleid = :ruleid
+                       OR ruleid = (
+                          SELECT sourceruleid
+                            FROM {block_xp_rule}
+                           WHERE id = :ruleid2
+                             AND contextid = :contextid2
+                   ))
                    AND $reasonsql
                    AND $limittimewindowsql";
 
