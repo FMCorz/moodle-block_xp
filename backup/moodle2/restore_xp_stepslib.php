@@ -141,6 +141,11 @@ class restore_xp_block_structure_step extends restore_structure_step {
             $data['defaultfilters'] = \block_xp\local\config\course_world_config::DEFAULT_FILTERS_STATIC;
         }
 
+        // Inherit admin action rules only when the backup explicitly opts in on the same site.
+        if (!isset($data['defaultactionrules']) || !$this->get_task()->is_samesite()) {
+            $data['defaultactionrules'] = \block_xp\local\config\course_world_config::DEFAULT_ACTION_RULES_NOOP;
+        }
+
         if ($DB->record_exists('block_xp_config', ['courseid' => $data['courseid']])) {
             $this->log('block_xp: config not restored, existing config was found', backup::LOG_DEBUG);
             return;
