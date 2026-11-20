@@ -138,6 +138,20 @@ class provider implements
         $contextlist = new \core_privacy\local\request\contextlist();
         $contextlist->add_from_sql($sql, $params);
 
+        $sql = "
+            SELECT DISTINCT ctx.id
+              FROM {block_xp_log} l
+              JOIN {context} ctx
+                ON (l.courseid <> :siteid1 AND ctx.contextlevel = :contextlevel AND ctx.instanceid = l.courseid)
+                OR (l.courseid = :siteid2 AND ctx.contextlevel = :contextsystem AND ctx.instanceid = 0)
+             WHERE l.userid = :userid";
+        $contextlist->add_from_sql($sql, $params);
+
+        $contextlist->add_from_sql(
+            'SELECT DISTINCT contextid FROM {block_xp_logs} WHERE userid = ?',
+            [$userid]
+        );
+
         // Defer to the add-on.
         if ($addon = static::get_addon()) {
             $addon::add_addon_contexts_for_userid($contextlist, $userid);
@@ -152,12 +166,15 @@ class provider implements
      * @param userlist $userlist The userlist containing the list of users.
      */
     public static function get_users_in_context(userlist $userlist) {
-        $courseid = static::get_courseid_from_context($userlist->get_context());
+        $context = $userlist->get_context();
+        $courseid = static::get_courseid_from_context($context);
         if (!$courseid) {
             return;
         }
 
         $userlist->add_from_sql('userid', 'SELECT userid FROM {block_xp} WHERE courseid = ?', [$courseid]);
+        $userlist->add_from_sql('userid', 'SELECT userid FROM {block_xp_log} WHERE courseid = ?', [$courseid]);
+        $userlist->add_from_sql('userid', 'SELECT userid FROM {block_xp_logs} WHERE contextid = ?', [$context->id]);
 
         // Defer to the add-on.
         if ($addon = static::get_addon()) {
