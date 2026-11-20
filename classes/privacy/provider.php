@@ -81,6 +81,10 @@ class provider implements
             'userid' => 'privacy:metadata:log:userid',
             'reason' => 'privacy:metadata:log:reason',
             'subtype' => 'privacy:metadata:log:subtype',
+            'envid' => 'privacy:metadata:log:envid',
+            'parentid' => 'privacy:metadata:log:parentid',
+            'objectid' => 'privacy:metadata:log:objectid',
+            'ruleid' => 'privacy:metadata:log:ruleid',
             'points' => 'privacy:metadata:log:xp',
             'timerecorded' => 'privacy:metadata:log:time',
         ], 'privacy:metadata:logs');
