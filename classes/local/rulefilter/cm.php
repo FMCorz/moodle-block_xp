@@ -22,6 +22,7 @@ use block_xp\local\action\tester\action_tester;
 use block_xp\local\action\tester\cm_tester;
 use block_xp\local\rulefilter\rulefilter;
 use context;
+use context_course;
 use lang_string;
 
 /**
@@ -72,7 +73,7 @@ class cm implements rulefilter {
     public function get_label_for_config(object $config, ?context $effectivecontext = null): string {
         $cmid = $config->cmid ?? 0;
         $context = \context_module::instance($cmid ?? 0, IGNORE_MISSING);
-        if (!$context) {
+        if (!$context || !$effectivecontext instanceof context_course || !$effectivecontext->is_parent_of($context, false)) {
             return get_string('unknownactivitya', 'block_xp', $cmid);
         }
 
