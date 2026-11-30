@@ -641,7 +641,6 @@ const SaveCancelModal = ({ children, onClose, onSave, show, title, saveButtonTex
             return;
         if (!modalPromise.current) {
             modalPromise.current = Modal.createSaveCancelModal({
-                title: title,
                 large: large,
                 body: `<div class='block_xp' style='${defaultHeight ? `height: ${defaultHeight}px` : ""}'></div>`,
             });
@@ -722,10 +721,10 @@ const SaveCancelModal = ({ children, onClose, onSave, show, title, saveButtonTex
     }, [show, modalRef.current]); // eslint-disable-line react-hooks/exhaustive-deps
     // Update title.
     (0,react.useEffect)(() => {
-        if (!modalRef.current || !title)
+        if (!ready)
             return;
-        modalRef.current.setTitle(title);
-    }, [title, modalRef.current]); // eslint-disable-line react-hooks/exhaustive-deps
+        modalRef.current?.setTitle(title ?? "");
+    }, [ready, title]);
     // Update save button text.
     (0,react.useEffect)(() => {
         setSaveButtonText(saveButtonText);
@@ -755,7 +754,6 @@ const DeleteModal = ({ children, onClose, onDelete, show, title, }) => {
             return;
         if (!modalPromise.current) {
             modalPromise.current = Modal.createSaveCancelModal({
-                title: title,
                 body: `<div class='block_xp'></div>`,
             });
         }
@@ -821,10 +819,10 @@ const DeleteModal = ({ children, onClose, onDelete, show, title, }) => {
     }, [show, modalRef.current]); // eslint-disable-line react-hooks/exhaustive-deps
     // Update title.
     useEffect(() => {
-        if (!modalRef.current || !title)
+        if (!ready)
             return;
-        modalRef.current.setTitle(title);
-    }, [title, modalRef.current]); // eslint-disable-line react-hooks/exhaustive-deps
+        modalRef.current?.setTitle(title ?? "");
+    }, [ready, title]);
     // Update button.
     useEffect(() => {
         if (!modalRef.current || !deleteStr)
