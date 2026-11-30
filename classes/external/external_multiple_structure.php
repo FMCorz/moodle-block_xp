@@ -29,6 +29,9 @@ namespace block_xp\external;
 
 defined('MOODLE_INTERNAL') || die();
 
+// phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses
+// phpcs:disable Generic.Classes.DuplicateClassName.Found
+
 if ($CFG->branch >= 402) {
     /**
      * External compact.
@@ -50,6 +53,6 @@ if ($CFG->branch >= 402) {
      * @author     Frédéric Massart <fred@branchup.tech>
      * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
      */
-    class external_multiple_structure extends \external_multiple_structure { // @codingStandardsIgnoreLine
+    class external_multiple_structure extends \external_multiple_structure {
     }
 }

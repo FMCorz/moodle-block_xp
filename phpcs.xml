@@ -4,7 +4,6 @@
 
     <exclude-pattern>*/node_modules/*</exclude-pattern>
     <exclude-pattern>*/classes/local/compat/*</exclude-pattern>
-    <exclude-pattern>*/db/upgrade.php</exclude-pattern>
 
     <rule ref="moodle">
         <!-- Keep extra spacing for code readability. -->

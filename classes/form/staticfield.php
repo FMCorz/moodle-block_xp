@@ -54,7 +54,12 @@ class staticfield extends \MoodleQuickForm_static {
         $this->setAttributes($attrs);
     }
 
-    public function toHtml() { // @codingStandardsIgnoreLine
+    /**
+     * Render the element.
+     *
+     * @return string
+     */
+    public function toHtml() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
         $content = $this->content;
         if (is_callable($content)) {
             $content = $content();
@@ -70,7 +75,8 @@ class staticfield extends \MoodleQuickForm_static {
      * Register.
      */
     public static function name(): string {
-        \MoodleQuickForm::registerElementType('block_xp_staticfield', __FILE__, staticfield::class); // @codingStandardsIgnoreLine
+        // phpcs:ignore Squiz.Classes.SelfMemberReference.NotUsed
+        \MoodleQuickForm::registerElementType('block_xp_staticfield', __FILE__, staticfield::class);
         return 'block_xp_staticfield';
     }
 }

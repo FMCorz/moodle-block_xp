@@ -64,7 +64,6 @@ class map_recordset extends NoRewindIterator {
         $this->getInnerIterator()->close();
     }
 
-    // @codingStandardsIgnoreLine.
     #[\ReturnTypeWillChange]
     /**
      * Returns the current element.

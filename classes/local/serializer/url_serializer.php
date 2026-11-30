@@ -27,6 +27,8 @@
 
 namespace block_xp\local\serializer;
 
+// phpcs:disable moodle.Deprecations.DeprecatedCFGProperties.DeprecatedCFGPropertyWithReplacement -- Support older Moodle versions.
+
 /**
  * Serializer.
  *

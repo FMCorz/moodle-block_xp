@@ -84,7 +84,8 @@ class set_default_levels_info extends external_api {
     public static function execute($levels, $algo) {
         global $USER;
         $params = self::validate_parameters(self::execute_parameters(), compact('levels', 'algo'));
-        extract($params); // @codingStandardsIgnoreLine
+        // phpcs:ignore moodle.PHP.ForbiddenFunctions.Found
+        extract($params);
 
         // Permission checks.
         $context = \context_system::instance();

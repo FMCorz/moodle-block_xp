@@ -22,8 +22,9 @@
  * @package    block_xp
  * @copyright  2014 Frédéric Massart
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @codingStandardsIgnoreFile
  */
+
+// phpcs:ignoreFile
 
 $string['actionrules'] = 'Action rules';
 $string['actionrules_help'] = "Action rules allow to create conditions determining when and how many points are given to students.
@@ -987,7 +988,7 @@ $string['tinytimeminutes'] = '{$a}m';
 $string['tinytimehours'] = '{$a}h';
 $string['tinytimedays'] = '{$a}d';
 $string['tinytimeweeks'] = '{$a}w';
-$string['tinytimewithinayearformat'] = '%b %e';     // No, this is not a regex! @codingStandardsIgnoreLine.
+$string['tinytimewithinayearformat'] = '%b %e';     // No, this is not a regex!
 $string['tinytimeolderyearformat'] = '%b %Y';
 $string['tryme'] = 'Try me';
 $string['type'] = 'Type';

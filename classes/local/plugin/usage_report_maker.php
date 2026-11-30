@@ -34,6 +34,8 @@ use core_component;
 use core_plugin_manager;
 use moodle_database;
 
+// phpcs:disable moodle.NamingConventions.ValidVariableName.VariableNameLowerCase
+
 /**
  * Usage report maker class.
  *
@@ -153,11 +155,9 @@ class usage_report_maker {
             return null;
         }
 
-        // @codingStandardsIgnoreStart
         $TOTARA = new \stdClass();
         include($CFG->dirroot . '/version.php');
         return isset($TOTARA->version) ? $TOTARA->version : null;
-        // @codingStandardsIgnoreEnd
     }
 
     /**

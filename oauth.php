@@ -40,7 +40,6 @@ if (!in_array($route, ['/tokens', '/authorize'], true)) {
     define('NO_MOODLE_COOKIES', true);
 }
 
-// @codingStandardsIgnoreLine
 require(__DIR__ . '/../../config.php');
 
 \block_xp\di::get('oauth_router')->dispatch();

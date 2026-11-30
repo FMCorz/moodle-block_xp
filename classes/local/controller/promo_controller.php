@@ -17,6 +17,7 @@
 // See <https://levelup.plus>.
 
 namespace block_xp\local\controller;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/adminlib.php');

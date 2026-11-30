@@ -26,6 +26,7 @@
  */
 
 namespace block_xp;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/externallib.php');

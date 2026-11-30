@@ -205,14 +205,13 @@ class algo_levels_info implements levels_info, levels_info_with_algo {
         return $this->usealgo;
     }
 
-    // @codingStandardsIgnoreLine.
     #[\ReturnTypeWillChange]
     /**
      * Serialize that thing.
      *
      * @return array
      */
-    public function jsonSerialize() { // @codingStandardsIgnoreLine.
+    public function jsonSerialize() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
         return [];
     }
 

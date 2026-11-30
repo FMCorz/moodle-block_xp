@@ -20,6 +20,7 @@ namespace block_xp\local\utils;
 
 use block_xp\local\world;
 use block_xp\local\world\world_with_features;
+
 /**
  * Utils.
  *

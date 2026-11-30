@@ -24,6 +24,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// phpcs:disable moodle.Files.LineLength
+
 /**
  * Block XP upgrade function.
  *
@@ -148,7 +150,7 @@ function xmldb_block_xp_upgrade($oldversion) {
     if ($oldversion < 2014091200) {
         // Define field enablecustomlevelbadges to be added to block_xp_config.
         $table = new xmldb_table('block_xp_config');
-        $field = new xmldb_field('enablecustomlevelbadges', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0', 'enablelevelupnotif'); // @codingStandardsIgnoreLine
+        $field = new xmldb_field('enablecustomlevelbadges', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0', 'enablelevelupnotif');
 
         // Conditionally launch add field enablecustomlevelbadges.
         if (!$dbman->field_exists($table, $field)) {
@@ -162,7 +164,7 @@ function xmldb_block_xp_upgrade($oldversion) {
     if ($oldversion < 2015030901) {
         // Define field maxactionspertime to be added to block_xp_config.
         $table = new xmldb_table('block_xp_config');
-        $field = new xmldb_field('maxactionspertime', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '10', 'enablecustomlevelbadges'); // @codingStandardsIgnoreLine
+        $field = new xmldb_field('maxactionspertime', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '10', 'enablecustomlevelbadges');
 
         // Conditionally launch add field maxactionspertime.
         if (!$dbman->field_exists($table, $field)) {
@@ -176,7 +178,7 @@ function xmldb_block_xp_upgrade($oldversion) {
     if ($oldversion < 2015030902) {
         // Define field timeformaxactions to be added to block_xp_config.
         $table = new xmldb_table('block_xp_config');
-        $field = new xmldb_field('timeformaxactions', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '60', 'maxactionspertime'); // @codingStandardsIgnoreLine
+        $field = new xmldb_field('timeformaxactions', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '60', 'maxactionspertime');
 
         // Conditionally launch add field timeformaxactions.
         if (!$dbman->field_exists($table, $field)) {
@@ -190,7 +192,7 @@ function xmldb_block_xp_upgrade($oldversion) {
     if ($oldversion < 2015030903) {
         // Define field timebetweensameactions to be added to block_xp_config.
         $table = new xmldb_table('block_xp_config');
-        $field = new xmldb_field('timebetweensameactions', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '180', 'timeformaxactions'); // @codingStandardsIgnoreLine
+        $field = new xmldb_field('timebetweensameactions', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '180', 'timeformaxactions');
 
         // Conditionally launch add field timebetweensameactions.
         if (!$dbman->field_exists($table, $field)) {
@@ -508,7 +510,7 @@ function xmldb_block_xp_upgrade($oldversion) {
     if ($oldversion < 2022090112) {
         // Define field blockrankingsnapshot to be added to block_xp_config.
         $table = new xmldb_table('block_xp_config');
-        $field = new xmldb_field('blockrankingsnapshot', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '1', 'blockrecentactivity'); // @codingStandardsIgnoreLine
+        $field = new xmldb_field('blockrankingsnapshot', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '1', 'blockrecentactivity');
 
         // Conditionally launch add field blockrankingsnapshot.
         if (!$dbman->field_exists($table, $field)) {

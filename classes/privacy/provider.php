@@ -38,6 +38,7 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use block_xp\local\privacy\addon_userlist_provider;
 
+// phpcs:disable PSR2.Methods.MethodDeclaration.Underscore -- Required by the legacy privacy API.
 /**
  * Data provider class.
  *
@@ -63,7 +64,7 @@ class provider implements
      * @param collection $collection The initialised collection to add items to.
      * @return collection A listing of user data stored through this system.
      */
-    public static function _get_metadata(collection $collection) { // @codingStandardsIgnoreLine
+    public static function _get_metadata(collection $collection) {
 
         $collection->add_database_table('block_xp', [
             'xp' => 'privacy:metadata:xp:xp',
@@ -104,7 +105,7 @@ class provider implements
      *
      * @param int $userid The userid of the user whose data is to be exported.
      */
-    public static function _export_user_preferences($userid) { // @codingStandardsIgnoreLine
+    public static function _export_user_preferences($userid) {
         $prefs = static::get_preferences_for_user($userid);
         foreach ($prefs as $pref) {
             writer::export_user_preference('block_xp', $pref->name, $pref->value, $pref->description);
@@ -122,7 +123,7 @@ class provider implements
      * @param int $userid The user to search.
      * @return contextlist $contextlist The contextlist containing the list of contexts used in this plugin.
      */
-    public static function _get_contexts_for_userid($userid) { // @codingStandardsIgnoreLine
+    public static function _get_contexts_for_userid($userid) {
         $sql = "
             SELECT ctx.id
               FROM {block_xp} xp
@@ -193,7 +194,7 @@ class provider implements
      *
      * @param approved_contextlist $contextlist The approved contexts to export information for.
      */
-    public static function _export_user_data(approved_contextlist $contextlist) { // @codingStandardsIgnoreLine
+    public static function _export_user_data(approved_contextlist $contextlist) {
         $db = \block_xp\di::get('db');
         $user = $contextlist->get_user();
         $levelup = get_string('pluginname', 'block_xp');
@@ -325,7 +326,7 @@ class provider implements
      *
      * @param context $context The specific context to delete data for.
      */
-    public static function _delete_data_for_all_users_in_context(context $context) { // @codingStandardsIgnoreLine
+    public static function _delete_data_for_all_users_in_context(context $context) {
         $db = \block_xp\di::get('db');
 
         $courseid = static::get_courseid_from_context($context);
@@ -353,7 +354,7 @@ class provider implements
      *
      * @param approved_contextlist $contextlist The approved contexts and user information to delete information for.
      */
-    public static function _delete_data_for_user(approved_contextlist $contextlist) { // @codingStandardsIgnoreLine
+    public static function _delete_data_for_user(approved_contextlist $contextlist) {
         $db = \block_xp\di::get('db');
         $user = $contextlist->get_user();
         $userid = $user->id;

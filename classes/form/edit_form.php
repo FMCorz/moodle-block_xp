@@ -25,6 +25,7 @@
  */
 
 namespace block_xp\form;
+
 defined('MOODLE_INTERNAL') || die();
 
 use block_edit_form;

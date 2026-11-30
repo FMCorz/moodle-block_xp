@@ -32,7 +32,7 @@
 
 define('AJAX_SCRIPT', true);
 
-// @codingStandardsIgnoreLine
+// phpcs:ignore moodle.Files.RequireLogin.Missing
 require(__DIR__ . '/../../config.php');
 
 \block_xp\di::get('ajax_router')->dispatch();

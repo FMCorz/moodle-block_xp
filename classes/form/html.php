@@ -53,7 +53,12 @@ class html extends HTML_QuickForm_html {
         }
     }
 
-    public function toHtml() { // @codingStandardsIgnoreLine
+    /**
+     * Render the element.
+     *
+     * @return string
+     */
+    public function toHtml() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
         $content = $this->content;
         if (is_callable($content)) {
             $content = $content();
@@ -69,7 +74,8 @@ class html extends HTML_QuickForm_html {
      * Register.
      */
     public static function name() {
-        \MoodleQuickForm::registerElementType('block_xp_html', __FILE__, html::class); // @codingStandardsIgnoreLine
+        // phpcs:ignore Squiz.Classes.SelfMemberReference.NotUsed
+        \MoodleQuickForm::registerElementType('block_xp_html', __FILE__, html::class);
         return 'block_xp_html';
     }
 }
