@@ -1,6 +1,18 @@
 Changelog
 =========
 
+v21.1
+-----
+
+Bug fixes
+
+- Invalid use of the level name shortcode could prevent pages from rendering
+- Customising a course's default action rules preserves existing award limits
+- Courses restored on the same site retain their connection to default action rules
+- Privacy API discloses log metadata used to track rule limits
+- Privacy API discloses users who have logs but no points
+- Other bug fixes and security improvements
+
 v21.0
 -----
 

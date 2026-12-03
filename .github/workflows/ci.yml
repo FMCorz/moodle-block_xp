@@ -10,7 +10,7 @@ permissions:
 
 env:
   FILTER_SHORTCODES_TAG: 'v1.1.4'
-  TESTS_REPO_TAG: 'master'
+  TESTS_REPO_TAG: 'v21.1'
 
 jobs:
   test:
