@@ -82,7 +82,9 @@ class update_checker {
     protected function is_check_allowed() {
         global $CFG;
 
-        if (!empty($CFG->disableupdatenotifications) || empty($CFG->updateautocheck)) {
+        if (defined('BEHAT_TEST')) {
+            return false;
+        } else if (!empty($CFG->disableupdatenotifications) || empty($CFG->updateautocheck)) {
             return false;
         }
 
